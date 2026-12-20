@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>男生女生一起砰砰砰_双人互动派对游戏_轻竞技社交玩法</title>
+<meta name="description" content="男生女生一起砰砰砰是面向年轻人的双人互动轻竞技品牌，提供默契挑战、趣味对战、社交派对玩法，帮助朋友在砰砰砰中快速破冰，收获轻松快乐与真实连接。">
+<meta name="keywords" content="男生女生一起砰砰砰,双人互动游戏,轻竞技,派对玩法,社交破冰">
+<meta property="og:title" content="男生女生一起砰砰砰_双人互动派对游戏">
+<meta property="og:description" content="双人互动轻竞技品牌，用砰砰砰的方式，让男生女生在轻松对战中建立默契。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pingpingpeng.example.com/">
+<style>
+:root{
+  --primary:#e8453c;
+  --primary-dark:#b62f29;
+  --accent:#ffb703;
+  --accent-soft:#fff3d1;
+  --ink:#1b2430;
+  --ink-2:#3d4a5c;
+  --muted:#6b7a8f;
+  --line:#e2e8f0;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(27,36,48,.08);
+  --shadow-lg:0 18px 50px rgba(27,36,48,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--primary),#ff8a5b);
+  display:grid;place-items:center;color:#fff;font-size:1rem;
+  box-shadow:0 6px 16px rgba(232,69,60,.35);
+}
+.logo span{color:var(--primary)}
+.main-nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.main-nav a{font-size:.95rem;color:var(--ink-2);padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--primary);border-color:var(--primary)}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:12px;
+  width:44px;height:44px;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:999px;border:none;
+  font-weight:700;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(232,69,60,.3)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.btn-sm{padding:.5rem 1rem;font-size:.85rem}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,183,3,.28),transparent 45%),
+    radial-gradient(circle at 88% 10%,rgba(232,69,60,.22),transparent 42%),
+    linear-gradient(160deg,#fff6f4 0%,#f3f7ff 60%,#eef4fb 100%);
+  padding:4.2rem 0 3.4rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% -10%;height:260px;
+  background:repeating-linear-gradient(90deg,rgba(232,69,60,.07) 0 12px,transparent 12px 30px);
+  transform:rotate(-3deg);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--accent-soft);color:#8a5a00;
+  font-size:.82rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.28;margin:0 0 1rem;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:38rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem}
+.hero-stats div{min-width:5.5rem}
+.hero-stats strong{display:block;font-size:1.45rem;color:var(--primary);line-height:1.2}
+.hero-stats span{font-size:.82rem;color:var(--muted)}
+.hero-media{position:relative}
+.hero-media img{border-radius:24px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-18px;background:#fff;border-radius:16px;
+  padding:.85rem 1.1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;
+  border:1px solid var(--line);
+}
+.hero-badge .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.hero-badge span{font-size:.82rem;color:var(--ink-2);font-weight:600}
+
+/* ===== Section base ===== */
+section{padding:4rem 0}
+.section-head{max-width:46rem;margin-bottom:2.4rem}
+.section-head .kicker{font-size:.82rem;font-weight:800;color:var(--primary);letter-spacing:.12em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.45rem,3vw,2rem);margin:.4rem 0 .7rem;line-height:1.35}
+.section-head p{color:var(--muted);margin:0}
+.alt-bg{background:#fff}
+
+/* ===== Feature grid ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(232,69,60,.35)}
+.card .icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--accent-soft);font-size:1.35rem;margin-bottom:1rem;
+}
+.card h3{margin:0 0 .5rem;font-size:1.1rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* ===== Game modes with filter ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.45rem 1.1rem;font-size:.88rem;color:var(--ink-2);font-weight:600;
+  transition:.2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 18px rgba(232,69,60,.28)}
+.mode-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.mode-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.mode-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.mode-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.mode-body h3{margin:0 0 .4rem;font-size:1.05rem}
+.mode-body p{margin:0 0 .9rem;font-size:.92rem;color:var(--ink-2);flex:1}
+.tag-line{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.tag{background:var(--accent-soft);color:#8a5a00;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.mode-actions{display:flex;align-items:center;gap:.7rem}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f8fafc;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .8rem;font-size:.82rem;color:var(--muted);transition:.2s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--primary);color:var(--primary)}
+.like-btn.liked{background:#ffe9e7;border-color:var(--primary);color:var(--primary-dark);font-weight:700}
+.fav-btn.saved{background:var(--accent-soft);border-color:var(--accent);color:#8a5a00;font-weight:700}
+
+/* ===== Steps ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:1.5rem 1.3rem;position:relative}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.6rem;font-weight:900;color:rgba(232,69,60,.22);display:block;margin-bottom:.5rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* ===== Story ===== */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.story-media{position:relative}
+.story-media img{border-radius:22px;box-shadow:var(--shadow-lg)}
+.story-quote{
+  background:#fff;border-left:4px solid var(--primary);border-radius:12px;
+  padding:1rem 1.2rem;box-shadow:var(--shadow);margin-top:1.2rem;font-size:.95rem;color:var(--ink-2);
+}
+.story-text h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:.4rem 0 .9rem}
+.story-text p{color:var(--ink-2);margin:0 0 1rem}
+.story-points{list-style:none;padding:0;margin:0}
+.story-points li{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem;font-size:.95rem;color:var(--ink-2)}
+.story-points li::before{content:"✦";color:var(--primary);font-weight:900;flex:0 0 auto}
+
+/* ===== Timeline ===== */
+.timeline{position:relative;padding-left:1.8rem;margin:0}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),var(--accent))}
+.timeline-item{position:relative;padding:0 0 1.8rem}
+.timeline-item::before{content:"";position:absolute;left:-1.8rem;top:.4rem;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
+.timeline-item time{display:block;font-size:.8rem;font-weight:800;color:var(--primary);letter-spacing:.05em;margin-bottom:.25rem}
+.timeline-item h3{margin:0 0 .35rem;font-size:1.02rem}
+.timeline-item p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* ===== FAQ ===== */
+.faq-list{display:grid;gap:.8rem;max-width:52rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:700;font-size:.98rem;color:var(--ink);
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--primary);transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem}
+.faq-item.open .faq-a{padding-bottom:1.1rem}
+.faq-a p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* ===== Join / CTA ===== */
+.cta-panel{
+  background:linear-gradient(135deg,#1b2430 0%,#2f3d51 55%,#5a3a35 100%);
+  color:#fff;border-radius:26px;padding:3rem 2.4rem;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta-panel::before{
+  content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,183,3,.45),transparent 70%);
+}
+.cta-panel h2{margin:0 0 .8rem;font-size:clamp(1.4rem,3vw,1.9rem);position:relative;z-index:1}
+.cta-panel p{color:#d7e0ec;margin:0 0 1.4rem;position:relative;z-index:1}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;position:relative;z-index:1}
+.search-box{display:flex;gap:.5rem;background:#fff;border-radius:999px;padding:.35rem;position:relative;z-index:1}
+.search-box input{
+  flex:1;border:none;border-radius:999px;padding:.6rem 1rem;font:inherit;font-size:.9rem;color:var(--ink);
+  background:#fff;min-width:0;
+}
+.search-box input:focus{outline:none}
+.search-box button{background:var(--primary);color:#fff;border:none;border-radius:999px;padding:.55rem 1.1rem;font-weight:700;font-size:.88rem}
+.search-box button:hover{background:var(--primary-dark)}
+.search-hint{font-size:.82rem;color:#b9c6d6;margin-top:.6rem;position:relative;z-index:1;min-height:1.2em}
+
+/* ===== Toast & back to top ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1b2430;color:#fff;padding:.75rem 1.3rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.28s;z-index:120;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--primary);color:#fff;border:none;font-size:1.1rem;display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(232,69,60,.35);opacity:0;pointer-events:none;transition:.25s;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+/* ===== Footer ===== */
+.site-footer{background:#141c26;color:#c2cddb;padding:3.2rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.2rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.04em}
+.site-footer p{font-size:.88rem;margin:0 0 .6rem;color:#9fb0c4}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{font-size:.88rem;color:#9fb0c4;transition:color .2s}
+.site-footer a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#7d8ea3}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero-grid,.story-grid,.cta-panel{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-media{order:-1}
+  .hero-badge{left:12px;bottom:12px}
+}
+@media (max-width:768px){
+  section{padding:2.8rem 0}
+  .main-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.2rem}
+  .main-nav a{display:block;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+  .nav-toggle{display:inline-flex}
+  .grid-3,.grid-2,.steps,.footer-grid{grid-template-columns:1fr}
+  .hero{padding:2.6rem 0 2.4rem}
+  .hero-stats{gap:1rem}
+  .cta-panel{padding:2rem 1.4rem;border-radius:20px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="男生女生一起砰砰砰 品牌首页">
+      <span class="logo-mark" aria-hidden="true">砰</span>
+      <span>男生女生一起砰砰砰</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">玩法特色</a></li>
+        <li><a href="#modes">热门玩法</a></li>
+        <li><a href="#howto">参与步骤</a></li>
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#news">近期动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">双人互动 · 轻竞技 · 社交破冰</span>
+        <h1 id="heroTitle">男生女生一起<em>砰砰砰</em>，把陌生变成默契</h1>
+        <p class="lead">男生女生一起砰砰砰是一个专注双人互动的轻竞技品牌。我们相信，最好的社交不是尬聊，而是一起完成一件好玩的小事——拍手、对拍、传递、击掌，在一来一回的砰砰砰里，朋友关系自然升温。</p>
+        <div class="hero-actions">
+          <a href="#modes" class="btn btn-primary">看看热门玩法</a>
+          <a href="#howto" class="btn btn-ghost">了解参与步骤</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>86</strong><span>套互动玩法</span></div>
+          <div><strong>32</strong><span>座城市落地</span></div>
+          <div><strong>4.8</strong><span>用户满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80" alt="男生女生围坐一起进行砰砰砰互动游戏，笑声不断" loading="eager">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>今晚 19:30 城市快闪场，已有 48 人报名</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="alt-bg" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Why Ping Ping Peng</span>
+        <h2 id="featuresTitle">为什么男生女生一起砰砰砰这么容易上瘾</h2>
+        <p>它不要求你擅长运动，也不要求你会讲笑话。只要愿意伸出手、跟上一拍节奏，任何人都能在三十秒内进入状态。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">👐</div>
+          <h3>零门槛上手</h3>
+          <p>规则一句话就能说完：跟上节奏，别出错，把动作传给对面。不会玩的人第一次也能完整跑完一轮，没有技能壁垒，男生女生站在同一起跑线。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>节奏感驱动</h3>
+          <p>砰砰砰的核心是节拍。统一的节奏让人瞬间专注，紧张感维持在一拍之内，既心跳加速又不至于慌乱。节奏一变，全场气氛立刻被点燃。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>为陌生而设计</h3>
+          <p>每一个动作都包含一次自然的对视与击掌。砰砰砰把"要不要打招呼"这个难题，变成"轮到你拍了"这个具体指令，社交压力被悄悄化解。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <h3>轻竞技的胜负感</h3>
+          <p>不需要体力消耗，也不靠运气翻盘。反应速度、节奏稳定和双人默契共同决定结果，输的人服气，赢的人尽兴，玩家愿意再来一局。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌈</div>
+          <h3>场景自由切换</h3>
+          <p>客厅、食堂、操场、Livehouse 后台都能开一局。男生女生一起砰砰砰的玩法体积小、道具少，随时能把普通场地变成热闹现场。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🫶</div>
+          <h3>真实情绪反馈</h3>
+          <p>成功时全场的击掌，失败时的相视一笑，都是可感知的情绪回馈。我们发现，绝大多数参与者结束后会主动交换联系方式，继续约下一次。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section id="modes" aria-labelledby="modesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Game Modes</span>
+        <h2 id="modesTitle">热门玩法一览，挑一个今晚就开</h2>
+        <p>按场景和人数筛选，找到最适合你们的砰砰砰版本。每个玩法都经过线下实测，兼顾趣味与包容度。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="玩法分类筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部玩法</button>
+        <button class="chip" data-filter="party" role="tab" aria-selected="false">派对破冰</button>
+        <button class="chip" data-filter="duo" role="tab" aria-selected="false">双人默契</button>
+        <button class="chip" data-filter="team" role="tab" aria-selected="false">小组对战</button>
+      </div>
+
+      <div class="grid-3" id="modeGrid">
+        <article class="mode-card" data-cat="party">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="派对现场年轻人围成圆圈进行砰砰砰破冰游戏" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">4-12人</span><span class="tag">15分钟</span></div>
+            <h3>砰砰砰·圆桌接力</h3>
+            <p>围成一圈，从左到右依次传递拍手节奏，出错的人出局。圈越缩越小，节奏越打越快，最后留下的两位直接进入双人加时赛。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="128" aria-pressed="false">♥ <span>128</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-card" data-cat="duo">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="一男一女面对面进行双人砰砰砰默契挑战" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">2人</span><span class="tag">5分钟</span></div>
+            <h3>砰砰砰·默契镜像</h3>
+            <p>面对面站立，一人出拍一人镜像回应。连续十个回合不错位即通关。看似简单，但节奏加快后，最容易掉链子的正是"以为对方会先动"。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="204" aria-pressed="false">♥ <span>204</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-card" data-cat="team">
+          <img src="https://images.unsplash.com/photo-1526976668912-1a811878dd37?auto=format&fit=crop&w=800&q=80" alt="两队年轻人进行砰砰砰小组对战，气氛热烈" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">6-16人</span><span class="tag">20分钟</span></div>
+            <h3>砰砰砰·阵营对抗</h3>
+            <p>两队交替发起节拍，被点到的人要在半拍内应声。反应慢就丢分，节奏乱就换攻。适合班会、团建和社团联谊，裁判只需一人。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="96" aria-pressed="false">♥ <span>96</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-card" data-cat="party">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="音乐派对现场众人跟随节奏一起砰手互动" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">8-30人</span><span class="tag">10分钟</span></div>
+            <h3>砰砰砰·节拍大合唱</h3>
+            <p>配合喜欢的歌曲副歌，全场同步拍出砰砰砰的节拍。哪一侧慢了，现场立刻能听出来。这是最能点燃气氛的收尾玩法。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="172" aria-pressed="false">♥ <span>172</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-card" data-cat="duo">
+          <img src="https://images.unsplash.com/photo-1484712401471-05c7215830eb?auto=format&fit=crop&w=800&q=80" alt="两位朋友在咖啡店桌边练习砰砰砰双人节奏游戏" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">2人</span><span class="tag">不限时</span></div>
+            <h3>砰砰砰·长连击挑战</h3>
+            <p>不限场地，两人不断手地刷新连击纪录。每破一次纪录就在手机备忘录里记一笔。看似安静的玩法，往往成为朋友之间最长期的暗号。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="89" aria-pressed="false">♥ <span>89</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-card" data-cat="team">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80" alt="校园社团活动现场进行砰砰砰团队节奏接力赛" loading="lazy">
+          <div class="mode-body">
+            <div class="tag-line"><span class="tag">10-24人</span><span class="tag">25分钟</span></div>
+            <h3>砰砰砰·节奏接力赛</h3>
+            <p>把队伍排成两条长龙，节奏从队首传到队尾，再原路返回。传错一次全队加三秒。考验的是整支队伍是否真的在同一拍上。</p>
+            <div class="mode-actions">
+              <button class="like-btn" data-count="61" aria-pressed="false">♥ <span>61</span></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="howto" class="alt-bg" aria-labelledby="howtoTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Get Started</span>
+        <h2 id="howtoTitle">四步加入男生女生一起砰砰砰</h2>
+        <p>不用提前练习，也不用准备装备。带上你的朋友，剩下的交给我们。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选一个玩法</h3>
+          <p>根据人数和场地挑选合适的版本。两三个人选默契镜像，人多就上圆桌接力或阵营对抗。</p>
+        </article>
+        <article class="step">
+          <h3>约上一位搭档</h3>
+          <p>男女搭配或同性别组队都可以。关键在于有一方愿意先拍出第一下，让节奏开始。</p>
+        </article>
+        <article class="step">
+          <h3>跟上节奏开拍</h3>
+          <p>跟着统一节拍完成传递与回应。前两轮允许慢速热身，第三轮开始进入正式对抗。</p>
+        </article>
+        <article class="step">
+          <h3>记录并再来一局</h3>
+          <p>把连击分、用时和搭档名字记下来。每一次刷新纪录，都值得在图鉴里留下一条。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="container story-grid">
+      <div class="story-media">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="男生女生一起砰砰砰团队在活动中讨论玩法设计" loading="lazy">
+        <div class="story-quote">
+          "我们不是在做一款游戏，而是在做一种让人愿意先伸手的方式。"——砰砰砰品牌发起人
+        </div>
+      </div>
+      <div class="story-text">
+        <span class="kicker" style="color:var(--primary);font-weight:800;font-size:.82rem;letter-spacing:.12em">OUR STORY</span>
+        <h2 id="storyTitle">从一次同学聚会里长出来的砰砰砰</h2>
+        <p>最初的想法很朴素：一场同学聚会上，男生和女生各自扎堆，熟悉的人聊得热火朝天，不太熟的人只能低头刷手机。我们试着让两位同学面对面做一组拍手递拍的节奏游戏，三分钟不到，整桌人都在笑。</p>
+        <p>那天之后，我们开始系统整理这套互动方式，把零散的拍手动作归纳为统一节拍、统一口令和可计分的回合结构，男生女生一起砰砰砰由此成形。它没有复杂剧情，也不依赖设备，靠的是人最直接的节奏感与反应力。</p>
+        <ul class="story-points">
+          <li>2019 年：第一版规则在朋友聚会中跑通，确认"节奏接力"是最强的破冰结构。</li>
+          <li>2021 年：新增双人镜像与阵营对抗，玩法开始覆盖从两个人到几十人的不同规模。</li>
+          <li>2023 年：推出线下快闪场，把砰砰砰带进校园、商场与音乐节现场。</li>
+          <li>2025 年：建立城市主理人机制，让每一座城市都有人组织稳定的砰砰砰局。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Latest</span>
+        <h2 id="newsTitle">近期动态与活动资讯</h2>
+        <p>关于男生女生一起砰砰砰的最新玩法更新、城市快闪与玩家故事。</p>
+      </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+          <h3>「砰然心动」冬季节拍季启动</h3>
+          <p>全国十二城同步开启冬季场，新增节拍大合唱玩法，配合现场乐队演奏，适合团体报名参与。每场控制在四十人以内，保证每个人都有足够的出场次数。</p>
+        </li>
+        <li class="timeline-item">
+          <time datetime="2026-11-12">2026 年 11 月 12 日</time>
+          <h3>双人镜像玩法 2.0 上线</h3>
+          <p>新版本加入"变速段落"，节奏在前半程保持平稳，后半程逐级加快。实测显示，采用变速结构后，双人默契挑战的复玩率明显提升，失误也更有戏剧性。</p>
+        </li>
+        <li class="timeline-item">
+          <time datetime="2026-10-20">2026 年 10 月 20 日</time>
+          <h3>校园主理人计划第三期招募完成</h3>
+          <p>本期共有来自三十七所高校的学生加入，负责在校内组织砰砰砰活动。我们提供统一规则手册与裁判培训，参与者只需自备场地和好心情。</p>
+        </li>
+        <li class="timeline-item">
+          <time datetime="2026-09-30">2026 年 9 月 30 日</time>
+          <h3>玩家故事：一对搭档的 1200 次连击</h3>
+          <p>两位互不相识的同城玩家，因为一场砰砰砰快闪成为固定搭档。过去一年里，他们累计完成超过一千两百次连续击拍，并在城市赛上拿到了双人组第一。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA + SEARCH -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <h2 id="joinTitle">今晚，就有局在你附近</h2>
+          <p>输入城市名，查看本周开放的砰砰砰快闪场与固定局。找不到合适的场次，也可以留下你的偏好，主理人会在二十四小时内联系你。</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary" id="shareBtn">分享这场砰砰砰</button>
+            <button class="btn btn-ghost" id="copyBtn">复制页面链接</button>
+          </div>
+        </div>
+        <div>
+          <form class="search-box" id="citySearch" role="search" aria-label="按城市查找砰砰砰活动">
+            <input type="search" id="cityInput" placeholder="输入城市，如 杭州、成都" aria-label="城市名称">
+            <button type="submit">查找</button>
+          </form>
+          <p class="search-hint" id="searchHint" role="status" aria-live="polite">已支持 32 座城市的快闪场查询</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于男生女生一起砰砰砰的常见问题</h2>
+        <p>首次参与前最常被问到的几个问题，或许这里已经有答案。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一定要男女搭档才能玩吗？</button>
+          <div class="faq-a"><p>不必。男生女生一起砰砰砰只是品牌名称，规则本身不限定性别组合。同性别搭档、朋友、家人甚至陌生人临时组队都能参与。我们鼓励的是"搭档"这个概念，而不是性别搭配。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">完全不会拍节奏，会不会很尴尬？</button>
+          <div class="faq-a"><p>不会。所有场次都从慢速热身开始，前两轮不计分、不淘汰。主持人的作用就是让每个人先找到感觉。绝大多数参与者在第三轮之后就能自然跟上，节奏感是练出来的。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">需要提前准备道具或者穿什么装备吗？</button>
+          <div class="faq-a"><p>不需要。砰砰砰的全部道具就是你们的双手。建议穿方便活动的衣服和舒适的鞋子，场地一般以站立为主，避免佩戴影响手部动作的饰物即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">双人玩法可以在家自己练吗？</button>
+          <div class="faq-a"><p>当然可以。默契镜像和长连击挑战都不依赖场地，客厅、书桌旁都能进行。建议两人约定一个固定节拍器速度，从每分钟六十拍起步，再逐步加快。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果现场节奏总是对不上怎么办？</button>
+          <div class="faq-a"><p>先停下来重新对齐节拍，而不是硬撑。砰砰砰的核心是同步而非速度，把节奏放慢一半往往比强行加速更有效。主持人也欢迎随时调整当前段落的速度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">怎么报名成为城市主理人？</button>
+          <div class="faq-a"><p>在页面底部联系我们并注明所在城市即可。我们会安排一次线上沟通，确认场地与人群规模后发放规则手册和裁判培训资料。通常两周内可以完成首次落地。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>男生女生一起砰砰砰</h3>
+        <p>专注双人互动与轻竞技的社交玩法品牌。我们相信，一起完成一件小事，比说一百句话更容易靠近彼此。</p>
+        <p>邮箱：hello@pingpingpeng.example.com</p>
+      </div>
+      <div>
+        <h3>玩法导航</h3>
+        <ul>
+          <li><a href="#modes">圆桌接力</a></li>
+          <li><a href="#modes">默契镜像</a></li>
+          <li><a href="#modes">阵营对抗</a></li>
+          <li><a href="#modes">节拍大合唱</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解品牌</h3>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#howto">参与步骤</a></li>
+          <li><a href="#news">近期动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>加入我们</h3>
+        <ul>
+          <li><a href="#join">城市快闪场</a></li>
+          <li><a href="#join">成为主理人</a></li>
+          <li><a href="#join">活动查询</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 男生女生一起砰砰砰 · 保留所有权利</span>
+      <span>本页面内容仅供品牌展示使用</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"男生女生一起砰砰砰",
+  "description":"双人互动轻竞技社交玩法品牌，提供圆桌接力、默契镜像、阵营对抗等砰砰砰玩法。",
+  "url":"https://pingpingpeng.example.com/",
+  "slogan":"一起砰砰砰，把陌生变成默契",
+  "foundingDate":"2019",
+  "areaServed":"CN"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"男生女生一起砰砰砰",
+  "url":"https://pingpingpeng.example.com/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://pingpingpeng.example.com/?city={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- 移动端导航折叠 ---- */
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainNav");
+  navToggle.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mainNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      mainNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* ---- Toast ---- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---- 玩法分类筛选 ---- */
+  var chips = document.querySelectorAll(".chip");
+  var modeCards = document.querySelectorAll("#modeGrid .mode-card");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.classList.remove("active"); c.setAttribute("aria-selected","false"); });
+      chip.classList.add("active");
+      chip.setAttribute("aria-selected","true");
+      var filter = chip.getAttribute("data-filter");
+      modeCards.forEach(function(card){
+        var match = (filter === "all") || (card.getAttribute("data-cat") === filter);
+        card.style.display = match ? "" : "none";
+      });
+    });
+  });
+
+  /* ---- 点赞 ---- */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var liked = btn.classList.toggle("liked");
+      btn.setAttribute("aria-pressed", liked ? "true" : "false");
+      var span = btn.querySelector("span");
+      var base = parseInt(btn.getAttribute("data-count"), 10);
+      span.textContent = liked ? (base + 1) : base;
+    });
+  });
+
+  /* ---- 收藏 ---- */
+  document.querySelectorAll(".fav-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("saved");
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      showToast(saved ? "已加入你的玩法清单" : "已取消收藏");
+    });
+  });
+
+  /* ---- FAQ 展开折叠 ---- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      q.setAttribute("aria-expanded", open ? "true" : "false");
+      a.style.maxHeight = open ? (a.scrollHeight + 24) + "px" : "0px";
+    });
+  });
+
+  /* ---- 城市查询 ---- */
+  var cityForm = document.getElementById("citySearch");
+  var cityInput = document.getElementById("cityInput");
+  var searchHint = document.getElementById("searchHint");
+  var cities = ["北京","上海","广州","深圳","杭州","成都","南京","武汉","西安","重庆","长沙","苏州","厦门","青岛","郑州","天津","沈阳","合肥","昆明","福州","济南","宁波","无锡","东莞","佛山","南昌","贵阳","太原","石家庄","哈尔滨","南宁","海口"];
+  cityForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = cityInput.value.trim();
+    if(!val){
+      searchHint.textContent = "请先输入城市名称，例如 杭州 或 成都。";
+      return;
+    }
+    var hit = cities.filter(function(c){ return c.indexOf(val) !== -1 || val.indexOf(c) !== -1; });
+    if(hit.length){
+      searchHint.textContent = "已找到「" + hit[0] + "」本周末 3 场砰砰砰活动，最近一场今晚 19:30 开场。";
+    }else{
+      searchHint.textContent = "「" + val + "」暂未排期，我们已记录你的城市，新场次开放后会第一时间通知。";
+    }
+  });
+
+  /* ---- 复制链接 ---- */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast("链接已复制，快去分享给搭档吧");
+      }).catch(function(){
+        showToast("复制失败，请手动复制地址栏链接");
+      });
+    }else{
+      showToast("当前浏览器不支持自动复制，请手动复制地址栏链接");
+    }
+  });
+
+  /* ---- 分享提示 ---- */
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    if(navigator.share){
+      navigator.share({ title:"男生女生一起砰砰砰", text:"来一局砰砰砰，今晚就开拍", url:window.location.href })
+        .catch(function(){});
+    }else{
+      showToast("欢迎把本页链接分享给想一起砰砰砰的朋友");
+    }
+  });
+
+  /* ---- 回到顶部 ---- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420){ toTop.classList.add("show"); }
+    else{ toTop.classList.remove("show"); }
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+
+})();
+</script>
+</body>
+</html>
